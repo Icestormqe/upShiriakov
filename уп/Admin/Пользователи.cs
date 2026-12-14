@@ -134,7 +134,7 @@ namespace уп
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(textBox1.Text) || string.IsNullOrEmpty(textBox4.Text) || string.IsNullOrEmpty(textBox6.Text))
+            if (string.IsNullOrEmpty(textBox1.Text) || string.IsNullOrEmpty(textBox4.Text) || string.IsNullOrEmpty(textBox6.Text) || comboBox1.SelectedItem == null)
             {
                 MessageBox.Show("Заполните все поля ввода!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -142,6 +142,7 @@ namespace уп
 
             dynamic selectedRole = comboBox1.SelectedItem;
             int roleId = selectedRole.Value;
+            string hashedPassword = Hasher.GetSha256Hash(textBox6.Text.Trim());
 
             using (MySqlConnection con = new MySqlConnection(Connection.connection))
             {
@@ -152,13 +153,14 @@ namespace уп
                     MySqlCommand cmd = new MySqlCommand(query, con);
                     cmd.Parameters.AddWithValue("@name", textBox1.Text.Trim());
                     cmd.Parameters.AddWithValue("@login", textBox4.Text.Trim());
-                    cmd.Parameters.AddWithValue("@pass", textBox6.Text.Trim());
+                    cmd.Parameters.AddWithValue("@pass", hashedPassword);
                     cmd.Parameters.AddWithValue("@role", roleId);
 
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Пользователь успешно добавлен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     ClearInputs();
-                    fillDataGridView(); // Перезагружаем таблицу
+                    fillDataGridView();
+                    UpdateRowsCount();
                 }
                 catch (Exception ex)
                 {
@@ -185,7 +187,21 @@ namespace уп
                 return;
             }
 
+            if (string.IsNullOrEmpty(textBox1.Text) || string.IsNullOrEmpty(textBox4.Text) || string.IsNullOrEmpty(textBox6.Text) || comboBox1.SelectedItem == null)
+            {
+                MessageBox.Show("Заполните все поля ввода!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             int userId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["id_user"].Value);
+            string currentDbHash = dataGridView1.CurrentRow.Cells["Пароль"].Value.ToString();
+            string enteredPassword = textBox6.Text.Trim();
+
+            // Если пароль не изменялся (равен текущему хешу из таблицы), не хешируем его повторно
+            string passwordToSave = (enteredPassword == currentDbHash)
+                ? currentDbHash
+                : Hasher.GetSha256Hash(enteredPassword);
+
             dynamic selectedRole = comboBox1.SelectedItem;
             int roleId = selectedRole.Value;
 
@@ -199,14 +215,13 @@ namespace уп
 
                     cmd.Parameters.AddWithValue("@name", textBox1.Text.Trim());
                     cmd.Parameters.AddWithValue("@login", textBox4.Text.Trim());
-                    cmd.Parameters.AddWithValue("@pass", textBox6.Text.Trim());
+                    cmd.Parameters.AddWithValue("@pass", passwordToSave);
                     cmd.Parameters.AddWithValue("@role", roleId);
                     cmd.Parameters.AddWithValue("@id", userId);
 
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Данные пользователя обновлены!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     fillDataGridView();
-
                     ClearInputs();
                 }
                 catch (Exception ex)

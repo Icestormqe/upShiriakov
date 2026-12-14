@@ -121,7 +121,7 @@ namespace уп
             }
         }
         int checkcaptcha;
-        
+
         private void button2_Click(object sender, EventArgs e)
         {
             Application.Exit();
@@ -146,16 +146,100 @@ namespace уп
             LoadUsersComboBox();
 
         }
-       
+        private void OpenMenuByRole(int role)
+        {
+            Form menu = null;
+
+            switch (role)
+            {
+                case 1:
+                    menu = new Меню_Администратора();
+                    ClearAll();
+                    break;
+                case 2:
+                    menu = new Меню_Товароведа();
+                    ClearAll();
+                    break;
+                case 3:
+                    menu = new Меню_Продавца();
+                    ClearAll();
+                    break;
+            }
+
+            if (menu != null)
+            {
+                countWrong = 0;
+                this.Hide();
+                menu.ShowDialog();
+                LoadUsersComboBox(); // Обновляем список пользователей после возврата в окно входа
+                this.Show();
+            }
+            else
+            {
+                MessageBox.Show("Для вашей роли не предусмотрено меню", "ОШИБКА", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void ShowInvalidCredentialsError()
+        {
+            MessageBox.Show(
+                "Вы ввели неверный логин или пароль. Пожалуйста, проверьте ещё раз введенные данные",
+                "Ошибка авторизации",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
+
+            textBox1.Clear();
+            textBox3.Clear();
+            label4.Text = "";
+            GenerateCaptcha();
+            countWrong++;
+
+            if (countWrong > 2)
+            {
+                label3.Visible = true;
+                pictureBox1.Visible = true;
+                textBox1.Visible = true;
+                button2.Visible = true;
+                button1.Enabled = false;
+            }
+        }
+
 
         private void button1_Click(object sender, EventArgs e)
         {
-            MySqlConnection con = new MySqlConnection(Connection.connection);
+            if (comboBox1.SelectedValue == null || string.IsNullOrWhiteSpace(textBox3.Text))
+            {
+                ShowInvalidCredentialsError();
+                return;
+            }
+
+            // Получаем логин выбранного пользователя из ComboBox
+            string login = comboBox1.SelectedValue.ToString();
+            string rawPassword = textBox3.Text;
+
+            // 1. Проверка учетной записи по умолчанию (admin / admin)
+            if (login == "admin")
+            {
+                if (rawPassword == "admin")
+                {
+                    User.Role = 1;
+                    User.FIO = "Администратор (по умолчанию)";
+                    User.id = 0;
+                    OpenMenuByRole(1);
+                }
+                else
+                {
+                    ShowInvalidCredentialsError();
+                }
+                return;
+            }
+
+            // 2. Проверка пользователя из БД по SHA256-хешу
+            string hashedPassword = Hasher.GetSha256Hash(rawPassword);
+
             try
             {
-                string login = comboBox1.SelectedValue.ToString(); 
-                string password = textBox3.Text;
-
                 string query = "SELECT id_role, full_name, id_user FROM users " +
                                "WHERE login=@login AND password=@password LIMIT 1";
 
@@ -166,9 +250,7 @@ namespace уп
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@login", login);
-                        cmd.Parameters.AddWithValue("@password", password);
-
-
+                        cmd.Parameters.AddWithValue("@password", hashedPassword);
 
                         using (MySqlDataReader reader = cmd.ExecuteReader())
                         {
@@ -182,64 +264,11 @@ namespace уп
                                 User.FIO = fio;
                                 User.id = id;
 
-                                Form menu = null;
-
-                                switch (role)
-                                {
-                                    case 1:
-                                        menu = new Меню_Администратора();
-                                        ClearAll();
-                                        break;
-
-                                    case 2:
-                                        menu = new Меню_Товароведа();
-                                        ClearAll();
-                                        break;
-
-                                    case 3:
-                                        menu = new Меню_Продавца();
-                                        ClearAll();
-                                        break;
-                                }
-                                if (textBox3.Text == captchaText)
-                                {
-                                    label4.Text = "Правильно!";
-                                    label4.ForeColor = Color.Green;
-                                    checkcaptcha = 1;
-
-                                    button1.Enabled = true;
-                                }
-                                else
-                                {
-                                    label4.Text = "Неправильно. Попробуйте еще раз.";
-                                    label4.ForeColor = Color.Red;
-                                    GenerateCaptcha();
-                                    textBox3.Clear();
-                                    textBox3.Focus();
-                                    checkcaptcha = 0;
-
-                                }
-
-                                if (menu != null)
-                                {
-                                    countWrong = 0;
-                                    this.Hide();
-                                    menu.ShowDialog();
-                                    this.Show();
-                                }
-                                else
-                                {
-                                    MessageBox.Show("Для вашей роли не предусмотрено меню", "ОШИБКА", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                }
+                                OpenMenuByRole(role);
                             }
                             else
                             {
-                                MessageBox.Show("Неверный логин или пароль");
-                                textBox1.Clear();
-                                textBox3.Clear();
-                                label4.Text = "";
-                                GenerateCaptcha();
-                                countWrong++;
+                                ShowInvalidCredentialsError();
                             }
                         }
                     }
@@ -247,8 +276,7 @@ namespace уп
             }
             catch
             {
-                //throw;
-                MessageBox.Show($"Ошибка подключения к серверу.", "ОШИБКА", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Ошибка подключения к серверу.", "ОШИБКА", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 DialogResult res = MessageBox.Show("Настроить подключение?", "ОШИБКА", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
@@ -256,22 +284,13 @@ namespace уп
                 {
                     Форма_настроек formConfig = new Форма_настроек();
                     formConfig.ShowDialog();
+                    LoadUsersComboBox();
                 }
                 else
                 {
                     Environment.Exit(0);
-                   
                 }
             }
-            if (countWrong > 2)
-            {
-                label3.Visible = true;
-                pictureBox1.Visible = true;
-                textBox1.Visible = true;
-                button2.Visible = true;
-                button1.Enabled = false;
-            }
-
         }
     }
 }
