@@ -57,13 +57,5 @@ namespace уп
             this.Visible = true;
             //this.Close();
         }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-            Настройки nas = new Настройки();
-            this.Visible = false;
-            nas.ShowDialog();
-            this.Visible = true;
-        }
     }
 }

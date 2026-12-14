@@ -170,12 +170,8 @@ namespace уп
             {
                 countWrong = 0;
                 this.Hide();
-
-                InactivityManager.Start();
                 menu.ShowDialog();
-                InactivityManager.Stop();
-
-                LoadUsersComboBox(); 
+                LoadUsersComboBox(); // Обновляем список пользователей после возврата в окно входа
                 this.Show();
             }
             else
