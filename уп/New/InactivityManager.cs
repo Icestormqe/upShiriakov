@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace уп.New
 {
-    internal class InactivityManager
+    internal class InactivityManager : IMessageFilter
     {
 
         private static Timer _timer;
@@ -93,30 +93,18 @@ namespace уп.New
         {
             Stop();
 
-            Form loginForm = null;
+            MessageBox.Show("Сеанс заблокирован из-за длительного бездействия.", "Блокировка системы", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
             for (int i = Application.OpenForms.Count - 1; i >= 0; i--)
             {
                 Form form = Application.OpenForms[i];
-                if (form is Form1) 
-                {
-                    loginForm = form;
-                }
-                else
+                if (!(form is Form1))
                 {
                     form.Close();
                 }
             }
 
-            MessageBox.Show("Сеанс заблокирован из-за длительного бездействия.", "Блокировка системы", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-            if (loginForm != null)
-            {
-                loginForm.Show();
-            }
-            else
-            {
-                new Form1().Show();
-            }
         }
+        
     }
 }

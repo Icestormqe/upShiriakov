@@ -135,9 +135,10 @@ namespace уп
             label4.Text = "";
             label4.Visible = false;
             pictureBox1.Visible = false;
-            textBox3.Visible = false;
+            // textBox3.Visible = false; // Убрано, чтобы поле пароля не исчезало после блокировки
             button2.Visible = false;
         }
+
 
 
 
@@ -170,9 +171,16 @@ namespace уп
             {
                 countWrong = 0;
                 this.Hide();
+
+                InactivityManager.Start(); // Запуск отслеживания бездействия
                 menu.ShowDialog();
-                LoadUsersComboBox(); // Обновляем список пользователей после возврата в окно входа
-                this.Show();
+                InactivityManager.Stop();  // Остановка при закрытии меню
+
+                if (!this.IsDisposed)
+                {
+                    LoadUsersComboBox();
+                    this.Show();
+                }
             }
             else
             {
@@ -290,6 +298,14 @@ namespace уп
                 {
                     Environment.Exit(0);
                 }
+            }
+        }
+
+        private void Form1_VisibleChanged(object sender, EventArgs e)
+        {
+            if (this.Visible)
+            {
+                InactivityManager.Stop();
             }
         }
     }
