@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
@@ -13,7 +14,7 @@ namespace уп
             InitializeComponent();
             GenerateCaptcha();
             Connection.TryToConnect();
-
+            textBox3.UseSystemPasswordChar = true;
         }
         string connection;
         int countWrong;
@@ -21,6 +22,44 @@ namespace уп
 
         private string captchaText;
         private Random random = new Random();
+
+        private void LoadUsersComboBox()
+        {
+            DataTable dt = new DataTable();
+            dt.Columns.Add("login", typeof(string));
+            dt.Columns.Add("full_name", typeof(string));
+
+            // Учетная запись по умолчанию (не хранится в БД)
+            dt.Rows.Add("admin", "Администратор (по умолчанию)");
+
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(Connection.connection))
+                {
+                    conn.Open();
+                    string query = "SELECT login, full_name FROM users";
+                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            dt.Rows.Add(reader["login"].ToString(), reader["full_name"].ToString());
+                        }
+                    }
+                }
+
+                comboBox1.DataSource = dt;
+                comboBox1.DisplayMember = "full_name"; // Отображаем ФИО
+                comboBox1.ValueMember = "login";       // Обрабатываем по логину
+            }
+            catch
+            {
+                // Если БД недоступна при старте, в списке останется только admin по умолчанию
+                comboBox1.DataSource = dt;
+                comboBox1.DisplayMember = "full_name";
+                comboBox1.ValueMember = "login";
+            }
+        }
 
 
         private void GenerateCaptcha()
@@ -91,7 +130,6 @@ namespace уп
         void ClearAll()
         {
             textBox1.Clear();
-            textBox2.Clear();
             textBox3.Clear();
             label3.Visible = false;
             label4.Text = "";
@@ -105,16 +143,17 @@ namespace уп
 
         private void Form1_Load(object sender, EventArgs e)
         {
-           
+            LoadUsersComboBox();
 
         }
+       
 
         private void button1_Click(object sender, EventArgs e)
         {
             MySqlConnection con = new MySqlConnection(Connection.connection);
             try
             {
-                string login = textBox2.Text;
+                string login = comboBox1.SelectedValue.ToString(); 
                 string password = textBox3.Text;
 
                 string query = "SELECT id_role, full_name, id_user FROM users " +
@@ -197,7 +236,6 @@ namespace уп
                             {
                                 MessageBox.Show("Неверный логин или пароль");
                                 textBox1.Clear();
-                                textBox2.Clear();
                                 textBox3.Clear();
                                 label4.Text = "";
                                 GenerateCaptcha();

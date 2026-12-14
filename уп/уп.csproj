@@ -118,6 +118,7 @@
     <Compile Include="New\Connection.cs" />
     <Compile Include="New\ControlVvod.cs" />
     <Compile Include="New\Execution.cs" />
+    <Compile Include="New\Hasher.cs" />
     <Compile Include="New\User.cs" />
     <Compile Include="New\UserConfig.cs" />
     <Compile Include="Program.cs" />
