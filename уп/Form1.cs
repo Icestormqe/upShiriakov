@@ -12,7 +12,7 @@ namespace уп
         public Form1()
         {
             InitializeComponent();
-            GenerateCaptcha();
+            //GenerateCaptcha();
             Connection.TryToConnect();
             textBox3.UseSystemPasswordChar = true;
         }
@@ -62,30 +62,7 @@ namespace уп
         }
 
 
-        private void GenerateCaptcha()
-        {
-            string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-            captchaText = "";
-
-            for (int i = 0; i < 6; i++)
-            {
-                captchaText += chars[random.Next(chars.Length)];
-            }
-
-            DrawCaptcha();
-        }
-        private void DrawCaptcha()
-        {
-            Bitmap bmp = new Bitmap(pictureBox1.Width, pictureBox1.Height);
-            using (Graphics g = Graphics.FromImage(bmp))
-            {
-                g.Clear(Color.White);
-                DrawText(g);
-                AddLines(g, bmp.Width, bmp.Height);
-            }
-
-            pictureBox1.Image = bmp;
-        }
+        
 
         private void DrawText(Graphics g)
         {
@@ -134,7 +111,7 @@ namespace уп
             label3.Visible = false;
             label4.Text = "";
             label4.Visible = false;
-            pictureBox1.Visible = false;
+            Captcha.Visible = false;
             // textBox3.Visible = false; // Убрано, чтобы поле пароля не исчезало после блокировки
             button2.Visible = false;
         }
@@ -200,13 +177,13 @@ namespace уп
             textBox1.Clear();
             textBox3.Clear();
             label4.Text = "";
-            GenerateCaptcha();
+            //GenerateCaptcha();
             countWrong++;
 
             if (countWrong > 2)
             {
                 label3.Visible = true;
-                pictureBox1.Visible = true;
+                Captcha.Visible = true;
                 textBox1.Visible = true;
                 button2.Visible = true;
                 button1.Enabled = false;
