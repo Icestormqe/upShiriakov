@@ -288,15 +288,12 @@ namespace уп
 
                 DialogResult res = MessageBox.Show("Настроить подключение?", "ОШИБКА", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
+                // Открываем настройки ТОЛЬКО если пользователь сам нажал "Да"
                 if (res == DialogResult.Yes)
                 {
                     Форма_настроек formConfig = new Форма_настроек();
                     formConfig.ShowDialog();
                     LoadUsersComboBox();
-                }
-                else
-                {
-                    Environment.Exit(0);
                 }
             }
         }
@@ -307,6 +304,16 @@ namespace уп
             {
                 InactivityManager.Stop();
             }
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Форма_настроек fs = new Форма_настроек();
+            this.Hide();
+            fs.ShowDialog();
+            this.Show();
+
+            LoadUsersComboBox();
         }
     }
 }

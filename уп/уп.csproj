@@ -202,11 +202,11 @@
     <Compile Include="Seller\Учет_заказов_просмотр_продавец.Designer.cs">
       <DependentUpon>Учет_заказов_просмотр_продавец.cs</DependentUpon>
     </Compile>
-    <Compile Include="Форма настроек.cs">
+    <Compile Include="Форма_настроек.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Форма настроек.Designer.cs">
-      <DependentUpon>Форма настроек.cs</DependentUpon>
+    <Compile Include="Форма_настроек.Designer.cs">
+      <DependentUpon>Форма_настроек.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Admin\Категория.resx">
       <DependentUpon>Категория.cs</DependentUpon>
@@ -262,8 +262,8 @@
     <EmbeddedResource Include="Seller\Учет_заказов_просмотр_продавец.resx">
       <DependentUpon>Учет_заказов_просмотр_продавец.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Форма настроек.resx">
-      <DependentUpon>Форма настроек.cs</DependentUpon>
+    <EmbeddedResource Include="Форма_настроек.resx">
+      <DependentUpon>Форма_настроек.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
