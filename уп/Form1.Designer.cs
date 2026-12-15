@@ -84,7 +84,7 @@
             this.captchaicon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.captchaicon.Location = new System.Drawing.Point(48, 233);
             this.captchaicon.Name = "captchaicon";
-            this.captchaicon.Size = new System.Drawing.Size(244, 68);
+            this.captchaicon.Size = new System.Drawing.Size(216, 68);
             this.captchaicon.TabIndex = 2;
             this.captchaicon.TabStop = false;
             this.captchaicon.Visible = false;
