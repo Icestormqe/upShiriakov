@@ -31,7 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
-            this.Captcha = new System.Windows.Forms.PictureBox();
+            this.captchaicon = new System.Windows.Forms.PictureBox();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -41,7 +41,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.button3 = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.Captcha)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.captchaicon)).BeginInit();
             this.SuspendLayout();
             // 
             // button1
@@ -78,16 +78,16 @@
             this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
-            // Captcha
+            // captchaicon
             // 
-            this.Captcha.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
-            this.Captcha.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Captcha.Location = new System.Drawing.Point(12, 242);
-            this.Captcha.Name = "Captcha";
-            this.Captcha.Size = new System.Drawing.Size(311, 68);
-            this.Captcha.TabIndex = 2;
-            this.Captcha.TabStop = false;
-            this.Captcha.Visible = false;
+            this.captchaicon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
+            this.captchaicon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.captchaicon.Location = new System.Drawing.Point(12, 242);
+            this.captchaicon.Name = "captchaicon";
+            this.captchaicon.Size = new System.Drawing.Size(311, 68);
+            this.captchaicon.TabIndex = 2;
+            this.captchaicon.TabStop = false;
+            this.captchaicon.Visible = false;
             // 
             // textBox1
             // 
@@ -202,7 +202,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.textBox3);
             this.Controls.Add(this.textBox1);
-            this.Controls.Add(this.Captcha);
+            this.Controls.Add(this.captchaicon);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -213,7 +213,7 @@
             this.Text = "Авторизация";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.VisibleChanged += new System.EventHandler(this.Form1_VisibleChanged);
-            ((System.ComponentModel.ISupportInitialize)(this.Captcha)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.captchaicon)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -223,7 +223,7 @@
 
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.PictureBox Captcha;
+        private System.Windows.Forms.PictureBox captchaicon;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.TextBox textBox3;
         private System.Windows.Forms.Label label1;
