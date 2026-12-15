@@ -51,10 +51,10 @@ namespace уп.New
         {
             string mysqldump = Path.Combine(AppContext.BaseDirectory, "UtilsForBackup", "mysqldump.exe");
 
-            string host = UserConfig.Get("host");
-            string database = UserConfig.Get("database");
-            string user = UserConfig.Get("uid");
-            string password = UserConfig.Get("pwd");
+            string host = UserConfigs.Get("host");
+            string database = UserConfigs.Get("database");
+            string user = UserConfigs.Get("uid");
+            string password = UserConfigs.Get("pwd");
 
             string arguments = $"-h \"{host}\" -P 3306 -u \"{user}\" " +
                 $"--routines --events --triggers --result-file=\"{savePath}\" --databases \"{database}\"";
@@ -76,10 +76,10 @@ namespace уп.New
             string mysql = Path.Combine(dir, "mysql.exe");
             string mysqldump = Path.Combine(dir, "mysqldump.exe");
 
-            string host = UserConfig.Get("host");
-            string oldDatabase = UserConfig.Get("database");
-            string user = UserConfig.Get("uid");
-            string password = UserConfig.Get("pwd");
+            string host = UserConfigs.Get("host");
+            string oldDatabase = UserConfigs.Get("database");
+            string user = UserConfigs.Get("uid");
+            string password = UserConfigs.Get("pwd");
 
             string newDatabase = GetDatabaseName(backupFilePath);
 
@@ -248,26 +248,26 @@ namespace уп.New
         }
         private static void UpdateDatabaseConfig(string newDatabase)
         {
-            UserConfig.Set(
-                UserConfig.Get("host"),
+            UserConfigs.Set(
+                UserConfigs.Get("host"),
                 newDatabase,
-                UserConfig.Get("uid"),
-                UserConfig.Get("pwd"));
+                UserConfigs.Get("uid"),
+                UserConfigs.Get("pwd"));
         }
         public static bool OfferRestoreMissingDatabase()
         {
-            string database = UserConfig.Get("database");
+            string database = UserConfigs.Get("database");
 
             MessageBox.Show(
                 "Указанной базы данных " + database + " не существует",
                 "ОШИБКА", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
 
-            string host = UserConfig.Get("host");
-            database = UserConfig.Get("database");
+            string host = UserConfigs.Get("host");
+            database = UserConfigs.Get("database");
 
-            string user = UserConfig.Get("uid");
-            string password = UserConfig.Get("pwd");
+            string user = UserConfigs.Get("uid");
+            string password = UserConfigs.Get("pwd");
 
             if (MessageBox.Show("Восстановить БД из файла?",
                 "ОШИБКА", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
@@ -318,7 +318,7 @@ namespace уп.New
                     if (!int.TryParse(answer.Trim(), out int tableCount) || tableCount == 0)
                         throw new Exception("В восстановленной базе данных нет таблиц!");
 
-                    UserConfig.Set(host, database, user, password);
+                    UserConfigs.Set(host, database, user, password);
 
                     MessageBox.Show(
                         $"База данных успешно восстановлена!\nКоличество таблиц: {tableCount}",

@@ -227,7 +227,7 @@ namespace уп
                 pathToFile = ofd.FileName;
             }
 
-            string database = UserConfig.Get("database");
+            string database = UserConfigs.Get("database");
 
             if (!File.Exists(pathToFile))
             {

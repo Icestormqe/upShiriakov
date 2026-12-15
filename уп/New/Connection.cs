@@ -13,10 +13,10 @@ namespace уп.New
     public static class Connection
     {
         public static string connection =
-            $"Server={UserConfig.Get("host")};" +
-            $"User={UserConfig.Get("uid")};" +
-            $"Password={UserConfig.Get("pwd")};" +
-            $"Database={UserConfig.Get("database")};" +
+            $"Server={UserConfigs.Get("host")};" +
+            $"User={UserConfigs.Get("uid")};" +
+            $"Password={UserConfigs.Get("pwd")};" +
+            $"Database={UserConfigs.Get("database")};" +
             $"Port=3306;";
 
         public static void TryToConnect()
