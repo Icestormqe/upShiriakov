@@ -55,7 +55,7 @@
             this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(24)))));
             this.button1.Location = new System.Drawing.Point(44, 375);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(248, 42);
+            this.button1.Size = new System.Drawing.Size(265, 42);
             this.button1.TabIndex = 0;
             this.button1.Text = "Войти";
             this.button1.UseVisualStyleBackColor = false;
@@ -72,7 +72,7 @@
             this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.button2.Location = new System.Drawing.Point(44, 425);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(248, 40);
+            this.button2.Size = new System.Drawing.Size(265, 40);
             this.button2.TabIndex = 1;
             this.button2.Text = "Выйти";
             this.button2.UseVisualStyleBackColor = false;
@@ -82,9 +82,9 @@
             // 
             this.captchaicon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
             this.captchaicon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.captchaicon.Location = new System.Drawing.Point(12, 242);
+            this.captchaicon.Location = new System.Drawing.Point(48, 233);
             this.captchaicon.Name = "captchaicon";
-            this.captchaicon.Size = new System.Drawing.Size(311, 68);
+            this.captchaicon.Size = new System.Drawing.Size(244, 68);
             this.captchaicon.TabIndex = 2;
             this.captchaicon.TabStop = false;
             this.captchaicon.Visible = false;
@@ -96,7 +96,7 @@
             this.textBox1.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.textBox1.Location = new System.Drawing.Point(44, 330);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(248, 27);
+            this.textBox1.Size = new System.Drawing.Size(265, 27);
             this.textBox1.TabIndex = 3;
             this.textBox1.Visible = false;
             // 
@@ -108,7 +108,7 @@
             this.textBox3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(24)))));
             this.textBox3.Location = new System.Drawing.Point(44, 162);
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(248, 29);
+            this.textBox3.Size = new System.Drawing.Size(265, 29);
             this.textBox3.TabIndex = 5;
             this.textBox3.UseSystemPasswordChar = true;
             // 
@@ -172,9 +172,9 @@
             this.comboBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(245)))), ((int)(((byte)(235)))));
             this.comboBox1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(44, 105);
+            this.comboBox1.Location = new System.Drawing.Point(48, 106);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(248, 29);
+            this.comboBox1.Size = new System.Drawing.Size(261, 29);
             this.comboBox1.TabIndex = 14;
             // 
             // button3
@@ -192,7 +192,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(335, 486);
+            this.ClientSize = new System.Drawing.Size(379, 486);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.label8);

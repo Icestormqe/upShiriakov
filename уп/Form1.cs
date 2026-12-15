@@ -12,16 +12,21 @@ namespace уп
         public Form1()
         {
             InitializeComponent();
+            InitializeCaptchaControls();
             GenerateCaptcha();
             Connection.TryToConnect();
             textBox3.UseSystemPasswordChar = true;
         }
-        string connection;
-        int countWrong;
-        string h;
-
+        private int countWrong = 0;
+        private bool isCaptchaRequired = false;
         private string captchaText;
         private Random random = new Random();
+
+        private Button btnRefreshCaptcha;
+        private Timer refreshCooldownTimer;
+        private Timer lockoutTimer;
+        private int refreshCooldownSeconds = 0;
+        private int lockoutSeconds = 0;
 
         private void LoadUsersComboBox()
         {
@@ -54,7 +59,6 @@ namespace уп
             }
             catch
             {
-                // Если БД недоступна при старте, в списке останется только admin по умолчанию
                 comboBox1.DataSource = dt;
                 comboBox1.DisplayMember = "full_name";
                 comboBox1.ValueMember = "login";
@@ -83,6 +87,102 @@ namespace уп
             }
 
             captchaicon.Image = bmp;
+        }
+        private void InitializeCaptchaControls()
+        {
+            btnRefreshCaptcha = new Button
+            {
+                Text = "↻",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                Size = new Size(45, captchaicon.Height > 0 ? captchaicon.Height : 40),
+                Location = new Point(captchaicon.Right + 6, captchaicon.Top),
+                Visible = false,
+                Cursor = Cursors.Hand,
+                FlatStyle = FlatStyle.Flat
+            };
+            btnRefreshCaptcha.Click += BtnRefreshCaptcha_Click;
+
+            if (captchaicon.Parent != null)
+            {
+                captchaicon.Parent.Controls.Add(btnRefreshCaptcha);
+                btnRefreshCaptcha.BringToFront();
+            }
+
+            refreshCooldownTimer = new Timer { Interval = 1000 };
+            refreshCooldownTimer.Tick += RefreshCooldownTimer_Tick;
+
+            lockoutTimer = new Timer { Interval = 1000 };
+            lockoutTimer.Tick += LockoutTimer_Tick;
+        }
+        private void BtnRefreshCaptcha_Click(object sender, EventArgs e)
+        {
+            GenerateCaptcha();
+            textBox1.Clear();
+
+            refreshCooldownSeconds = 10;
+            btnRefreshCaptcha.Enabled = false;
+            btnRefreshCaptcha.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnRefreshCaptcha.Text = $"{refreshCooldownSeconds}с";
+            refreshCooldownTimer.Start();
+        }
+
+        private void RefreshCooldownTimer_Tick(object sender, EventArgs e)
+        {
+            refreshCooldownSeconds--;
+            if (refreshCooldownSeconds > 0)
+            {
+                btnRefreshCaptcha.Text = $"{refreshCooldownSeconds}с";
+            }
+            else
+            {
+                refreshCooldownTimer.Stop();
+                btnRefreshCaptcha.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+                btnRefreshCaptcha.Text = "↻";
+                if (lockoutSeconds <= 0)
+                {
+                    btnRefreshCaptcha.Enabled = true;
+                }
+            }
+        }
+
+        private void StartLockout()
+        {
+            lockoutSeconds = 5;
+            SetControlsEnabled(false);
+
+            label4.Visible = true;
+            label4.ForeColor = Color.Red;
+            label4.Text = $"Неверная капча! Блокировка: {lockoutSeconds} сек.";
+
+            lockoutTimer.Start();
+        }
+
+        private void LockoutTimer_Tick(object sender, EventArgs e)
+        {
+            lockoutSeconds--;
+            if (lockoutSeconds > 0)
+            {
+                label4.Text = $"Неверная капча! Блокировка: {lockoutSeconds} сек.";
+            }
+            else
+            {
+                lockoutTimer.Stop();
+                SetControlsEnabled(true);
+                label4.Text = "";
+                label4.Visible = false;
+                textBox1.Focus();
+            }
+        }
+        private void SetControlsEnabled(bool enabled)
+        {
+            comboBox1.Enabled = enabled;
+            textBox3.Enabled = enabled;
+            textBox1.Enabled = enabled;
+            button1.Enabled = enabled;
+            button2.Enabled = enabled;
+            button3.Enabled = enabled;
+
+            btnRefreshCaptcha.Enabled = enabled && (refreshCooldownSeconds <= 0);
         }
 
 
@@ -128,7 +228,7 @@ namespace уп
             Application.Exit();
 
         }
-        void ClearAll()
+        private void ClearAll()
         {
             textBox1.Clear();
             textBox3.Clear();
@@ -136,8 +236,18 @@ namespace уп
             label4.Text = "";
             label4.Visible = false;
             captchaicon.Visible = false;
-            // textBox3.Visible = false; // Убрано, чтобы поле пароля не исчезало после блокировки
+            textBox1.Visible = false;
+            btnRefreshCaptcha.Visible = false;
             button2.Visible = false;
+
+            isCaptchaRequired = false;
+            countWrong = 0;
+
+            refreshCooldownTimer.Stop();
+            refreshCooldownSeconds = 0;
+            btnRefreshCaptcha.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnRefreshCaptcha.Text = "↻";
+            btnRefreshCaptcha.Enabled = true;
         }
 
 
@@ -146,6 +256,10 @@ namespace уп
         private void Form1_Load(object sender, EventArgs e)
         {
             LoadUsersComboBox();
+            label3.Visible = false;
+            captchaicon.Visible = false;
+            textBox1.Visible = false;
+            btnRefreshCaptcha.Visible = false;
 
         }
         private void OpenMenuByRole(int role)
@@ -188,7 +302,18 @@ namespace уп
                 MessageBox.Show("Для вашей роли не предусмотрено меню", "ОШИБКА", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+        private void ShowCaptchaBlock()
+        {
+            isCaptchaRequired = true;
+            label3.Visible = true;
+            captchaicon.Visible = true;
+            textBox1.Visible = true;
+            btnRefreshCaptcha.Visible = true;
+            button2.Visible = true;
 
+            btnRefreshCaptcha.Location = new Point(captchaicon.Right + 6, captchaicon.Top);
+            btnRefreshCaptcha.Height = captchaicon.Height;
+        }
         private void ShowInvalidCredentialsError()
         {
             MessageBox.Show(
@@ -204,30 +329,34 @@ namespace уп
             GenerateCaptcha();
             countWrong++;
 
-            if (countWrong > 2)
+            if (countWrong >= 2)
             {
-                label3.Visible = true;
-                captchaicon.Visible = true;
-                textBox1.Visible = true;
-                button2.Visible = true;
-                button1.Enabled = false;
+                ShowCaptchaBlock();
             }
         }
 
 
         private void button1_Click(object sender, EventArgs e)
         {
+            if (isCaptchaRequired)
+            {
+                if (!string.Equals(textBox1.Text.Trim(), captchaText, StringComparison.OrdinalIgnoreCase))
+                {
+                    textBox1.Clear();
+                    GenerateCaptcha();
+                    StartLockout();
+                    return;
+                }
+            }
             if (comboBox1.SelectedValue == null || string.IsNullOrWhiteSpace(textBox3.Text))
             {
                 ShowInvalidCredentialsError();
                 return;
             }
 
-            // Получаем логин выбранного пользователя из ComboBox
             string login = comboBox1.SelectedValue.ToString();
             string rawPassword = textBox3.Text;
 
-            // 1. Проверка учетной записи по умолчанию (admin / admin)
             if (login == "admin")
             {
                 if (rawPassword == "admin")
@@ -244,7 +373,6 @@ namespace уп
                 return;
             }
 
-            // 2. Проверка пользователя из БД по SHA256-хешу
             string hashedPassword = Hasher.GetSha256Hash(rawPassword);
 
             try
