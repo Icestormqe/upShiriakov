@@ -5,7 +5,7 @@ using System.IO;
 
 namespace FormsTZ
 {
-    public static class UserConfig
+    public static class UserConfigs
     {
         private static string configPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SportPit","user.config");
 
