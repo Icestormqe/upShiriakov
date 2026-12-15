@@ -20,10 +20,23 @@ namespace уп
 
         private void button1_Click(object sender, EventArgs e)
         {
+           
+        }
+
+        private void Форма_настроек_Load(object sender, EventArgs e)
+        {
+            textBox1.Text = UserConfigs.Get("host");
+            textBox2.Text = UserConfigs.Get("database");
+            textBox3.Text = UserConfigs.Get("uid");
+            textBox4.Text = UserConfigs.Get("pwd");
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
             if (string.IsNullOrWhiteSpace(textBox1.Text) ||
-                string.IsNullOrWhiteSpace(textBox2.Text) ||
-                string.IsNullOrWhiteSpace(textBox3.Text) ||
-                string.IsNullOrWhiteSpace(textBox4.Text))
+               string.IsNullOrWhiteSpace(textBox2.Text) ||
+               string.IsNullOrWhiteSpace(textBox3.Text) ||
+               string.IsNullOrWhiteSpace(textBox4.Text))
             {
                 MessageBox.Show("Пожалуйста, заполните все поля.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -31,7 +44,7 @@ namespace уп
 
             try
             {
-                UserConfig.Set(
+                UserConfigs.Set(
                     textBox1.Text,
                     textBox2.Text,
                     textBox3.Text,
@@ -46,14 +59,6 @@ namespace уп
             {
                 MessageBox.Show("Ошибка сохранения настроек: " + ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void Форма_настроек_Load(object sender, EventArgs e)
-        {
-            textBox1.Text = UserConfig.Get("host");
-            textBox2.Text = UserConfig.Get("database");
-            textBox3.Text = UserConfig.Get("uid");
-            textBox4.Text = UserConfig.Get("pwd");
         }
     }
 }
